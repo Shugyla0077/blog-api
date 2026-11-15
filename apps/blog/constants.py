@@ -8,17 +8,33 @@ DEFAULT_POSTS = 100
 DEFAULT_COMMENTS = 500
 SEED_PASSWORD = 'password123'
 
+SEED_DAYS_BACK = 365
+EDITED_POSTS_RATIO = 0.3
+MIN_EDIT_DAYS = 1
+MAX_EDIT_DAYS = 30
+SECONDS_IN_DAY = 86400
 
 SHORT_BODY_LEN = 50
 COMMENTS_PER_PAGE = 10
 TOP_AUTHORS_COUNT = 5
+
+NEWEST_POSTS_LIMIT = 5
+POSTS_PER_PAGE = 10
+EDIT_THRESHOLD_HOURS = 1
+UNCATEGORIZED_NAME = 'Uncategorized'
+AVG_COMMENTS_PRECISION = 2
+HOT_COMMENTS_MIN = 10
+NORMAL_COMMENTS_MIN = 3
+FEED_POSTS_LIMIT = 50
+NEWEST_WITH_TAGS_LIMIT = 20
+PREVIEW_ROWS_LIMIT = 5
 
 CATEGORIES = (
     'Python', 'Django', 'DevOps', 'Databases',
     'Frontend', 'Security', 'Testing', 'Architecture',
 )
 TAGS = (
-  'api', 'rest', 'postgres', 'docker', 'linux', 'jwt', 'orm', 'celery',
-  'redis', 'pytest', 'git', 'nginx', 'async', 'react', 'clean-code',
-  'cloud', 'ci-cd', 'graphql', 'caching', 'deploy',
+    'api', 'rest', 'postgres', 'docker', 'linux', 'jwt', 'orm', 'celery',
+    'redis', 'pytest', 'git', 'nginx', 'async', 'react', 'clean-code',
+    'cloud', 'ci-cd', 'graphql', 'caching', 'deploy',
 )
