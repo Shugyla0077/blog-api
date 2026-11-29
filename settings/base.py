@@ -1,7 +1,14 @@
+from datetime import timedelta
+
 from django.urls import reverse_lazy
 
+from apps.auths.constants import (
+    ACCESS_TOKEN_LIFETIME_MINUTES,
+    REFRESH_TOKEN_LIFETIME_DAYS,
+)
 from settings.conf import ALLOWED_HOSTS as ALLOWED_HOSTS
 from settings.conf import BASE_DIR as BASE_DIR
+from settings.conf import REDIS_URL
 from settings.conf import SECRET_KEY as SECRET_KEY
 
 INSTALLED_APPS = [
@@ -63,7 +70,25 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
 }
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=ACCESS_TOKEN_LIFETIME_MINUTES),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=REFRESH_TOKEN_LIFETIME_DAYS),
+}
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': REDIS_URL,
+    },
+}
+
+CELERY_BROKER_URL = REDIS_URL
+DEFAULT_FROM_EMAIL = 'noreply@blog.local'
 
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'

@@ -28,6 +28,10 @@ NORMAL_COMMENTS_MIN = 3
 FEED_POSTS_LIMIT = 50
 NEWEST_WITH_TAGS_LIMIT = 20
 PREVIEW_ROWS_LIMIT = 5
+CACHE_TIMEOUT_SECONDS: int = 60 * 10
+CATEGORIES_CACHE_KEY: str = 'categories'
+TAGS_CACHE_KEY: str = 'tags'
+
 
 CATEGORIES = (
     'Python', 'Django', 'DevOps', 'Databases',
